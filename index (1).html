@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="One Process @ A Time - Fix your broken processes in 3 days for $500">
+  <meta property="og:title" content="Process Repair Poster">
+  <meta property="og:description" content="Too busy to fix what's broken? We do it for you. One process, three days, $500.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://opat.leraholdings.com">
+  <title>Process Repair Poster | One Process @ A Time</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* Header with diagonal stripes */
+    .header {
+      background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent),
+                  linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      background-color: #0a0a0a;
+      color: white;
+      padding: 24px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .header-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .header-square {
+      width: 12px;
+      height: 12px;
+      background: #FF5722;
+    }
+
+    /* Main hero section */
+    .hero {
+      background: #FF5722;
+      padding: 48px 40px;
+      position: relative;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    .hero-line {
+      height: 3px;
+      background: #000;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: 20px;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background: #FFEB3B;
+      border: 3px solid #000;
+      padding: 12px 20px;
+      font-weight: 900;
+      font-size: 16px;
+      transform: rotate(-5deg);
+    }
+
+    /* Two column section */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split-left {
+      background: #1B7A8F;
+      padding: 40px;
+      color: white;
+    }
+
+    .split-left h3 {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+
+    .split-left p {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .split-right {
+      background: #FFEB3B;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .split-right h2 {
+      font-size: 54px;
+      font-weight: 900;
+      color: #000;
+      line-height: 1.1;
+    }
+
+    .arrow {
+      font-size: 48px;
+      margin-top: 20px;
+      color: #000;
+    }
+
+    /* What you get section */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .benefit-left {
+      background: #FF5722;
+      padding: 40px;
+      color: #000;
+    }
+
+    .benefit-left h3 {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .benefit-left h2 {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+
+    .checkmark {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      background: #000;
+      border: 2px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FF5722;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .checkmark-text {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .benefit-right {
+      background: #1B7A8F;
+      padding: 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .benefit-item {
+      margin-bottom: 30px;
+    }
+
+    .benefit-item-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+
+    .benefit-item-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: #FFEB3B;
+    }
+
+    .benefit-item-subtext {
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* QR Section */
+    .qr-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .qr-left {
+      background: #1B7A8F;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-slot-container {
+      width: 220px;
+      height: 220px;
+      margin-bottom: 20px;
+      border: 3px dashed #999;
+      background: #FBF7F0;
+    }
+
+    .qr-slot-label {
+      font-size: 12px;
+      color: white;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .qr-slot-label a {
+      color: #FFEB3B;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .qr-label-text {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: white;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    .qr-right {
+      background: #FF5722;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .qr-right h2 {
+      font-size: 42px;
+      font-weight: 900;
+      color: #000;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .qr-right-subtext {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #000;
+    }
+
+    /* Footer with diagonal stripes */
+    .footer {
+      background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent),
+                  linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      background-color: #0a0a0a;
+      color: white;
+      padding: 24px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .footer-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-highlight {
+      color: #FF5722;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .split,
+      .benefit-grid,
+      .qr-section {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .split-right h2 {
+        font-size: 36px;
+      }
+
+      .benefit-left h2 {
+        font-size: 32px;
+      }
+
+      .price-badge {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+        display: inline-block;
+      }
+
+      .header,
+      .footer {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-text">
+        <div class="header-square"></div>
+        GROWTH OUTPACING YOU?
+        <div class="header-square"></div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-label">ONE PROCESS • THREE DAYS • $500</div>
+      <div class="hero-line"></div>
+      <h1>TOO BUSY TO FIX WHAT'S BROKEN?</h1>
+      <div class="price-badge">
+        <div>FLAT FEE</div>
+        <div style="font-size: 24px;">$500</div>
+      </div>
+    </div>
+
+    <!-- Split Section -->
+    <div class="split">
+      <div class="split-left">
+        <h3>THE PROBLEM</h3>
+        <p>You know which process costs time and money. You just don't have the hours to fix it.</p>
+      </div>
+      <div class="split-right">
+        <h2>We do it for you.</h2>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Benefits Grid -->
+    <div class="benefit-grid">
+      <div class="benefit-left">
+        <h3>WHAT YOU GET</h3>
+        <h2>ONE PROCESS, CLEANED UP AND DOCUMENTED.</h2>
+        <div class="checkmark">
+          <div class="check-box">✓</div>
+          <div class="checkmark-text">Handed back ready to run</div>
+        </div>
+      </div>
+      <div class="benefit-right">
+        <div class="benefit-item">
+          <div class="benefit-item-label">TURNAROUND</div>
+          <div class="benefit-item-value">3 days</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-item-label">PRICE</div>
+          <div class="benefit-item-value">$500 flat</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-item-label">JARGON</div>
+          <div class="benefit-item-value">None</div>
+          <div class="benefit-item-subtext">You own it.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Section -->
+    <div class="qr-section">
+      <div class="qr-left">
+        <div class="qr-label-text">SCAN<br>QR<br>CODE</div>
+        <div class="qr-slot-container">
+          <image-slot id="poster-qr" placeholder="Drop QR code"></image-slot>
+        </div>
+        <div class="qr-slot-label">
+          or <a onclick="document.querySelector('input[type=file]').click();">browse files</a>
+        </div>
+      </div>
+      <div class="qr-right">
+        <h2>SCAN TO SEE HOW IT WORKS</h2>
+        <div class="qr-right-subtext">← TWO MINUTES, NO PITCH</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-text">
+        FIX ONE PROCESS AND <span class="footer-highlight">EVERYTHING ELSE</span> GETS BETTER.
+      </div>
+    </div>
+  </div>
+
+  <!-- Load the image-slot component -->
+  <script src="./image-slot.js"></script>
+
+  <script>
+    // Restore saved QR image on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const slot = document.querySelector('image-slot');
+      if (slot && slot.restoreSavedImage) {
+        slot.restoreSavedImage();
+      }
+    });
+  </script>
+</body>
+</html>
