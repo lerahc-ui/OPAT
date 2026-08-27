@@ -427,10 +427,7 @@
       <div class="qr-left">
         <div class="qr-label-text">SCAN<br>QR<br>CODE</div>
         <div class="qr-slot-container">
-          <image-slot id="poster-qr" placeholder="Drop QR code"></image-slot>
-        </div>
-        <div class="qr-slot-label">
-          or <a onclick="document.querySelector('input[type=file]').click();">browse files</a>
+          <img id="poster-qr-img" src="./qr.png" alt="Scan this QR code" style="width:100%; height:100%; display:block; object-fit:contain;">
         </div>
       </div>
       <div class="qr-right">
@@ -447,17 +444,6 @@
     </div>
   </div>
 
-  <!-- Load the image-slot component -->
-  <script src="./image-slot.js"></script>
 
-  <script>
-    // Restore saved QR image on page load
-    document.addEventListener('DOMContentLoaded', () => {
-      const slot = document.querySelector('image-slot');
-      if (slot && slot.restoreSavedImage) {
-        slot.restoreSavedImage();
-      }
-    });
-  </script>
 </body>
 </html>
