@@ -3,447 +3,426 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="One Process @ A Time - Fix your broken processes in 3 days for $500">
-  <meta property="og:title" content="Process Repair Poster">
-  <meta property="og:description" content="Too busy to fix what's broken? We do it for you. One process, three days, $500.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://opat.leraholdings.com">
-  <title>Process Repair Poster | One Process @ A Time</title>
-  
+  <title>OP@AT - Fix One Process, Improve Everything</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
-
+    
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      background: #f5f5f5;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: white;
-    }
-
-    /* Header with diagonal stripes */
-    .header {
-      background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent),
-                  linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-      background-color: #0a0a0a;
-      color: white;
-      padding: 24px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .header-text {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .header-square {
-      width: 12px;
-      height: 12px;
-      background: #FF5722;
-    }
-
-    /* Main hero section */
-    .hero {
-      background: #FF5722;
-      padding: 48px 40px;
-      position: relative;
-    }
-
-    .hero-label {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 2px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
       color: #333;
-      margin-bottom: 12px;
+      background: #f8f8f8;
     }
-
-    .hero-line {
-      height: 3px;
-      background: #000;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: 60px;
-      font-weight: 900;
-      line-height: 1.1;
-      color: #000;
-      margin-bottom: 20px;
-    }
-
-    .price-badge {
-      position: absolute;
-      top: 40px;
-      right: 40px;
-      background: #FFEB3B;
-      border: 3px solid #000;
-      padding: 12px 20px;
-      font-weight: 900;
-      font-size: 16px;
-      transform: rotate(-5deg);
-    }
-
-    /* Two column section */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .split-left {
-      background: #1B7A8F;
-      padding: 40px;
+    
+    header {
+      background: linear-gradient(135deg, #FF5722 0%, #1B7A8F 100%);
       color: white;
-    }
-
-    .split-left h3 {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-      opacity: 0.7;
-    }
-
-    .split-left p {
-      font-size: 18px;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .split-right {
-      background: #FFEB3B;
-      padding: 40px;
+      padding: 1.5rem 2rem;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-
-    .split-right h2 {
-      font-size: 54px;
-      font-weight: 900;
-      color: #000;
-      line-height: 1.1;
-    }
-
-    .arrow {
-      font-size: 48px;
-      margin-top: 20px;
-      color: #000;
-    }
-
-    /* What you get section */
-    .benefit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .benefit-left {
-      background: #FF5722;
-      padding: 40px;
-      color: #000;
-    }
-
-    .benefit-left h3 {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
-
-    .benefit-left h2 {
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1.1;
-      margin-bottom: 30px;
-    }
-
-    .checkmark {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .check-box {
-      width: 24px;
-      height: 24px;
-      background: #000;
-      border: 2px solid #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FF5722;
+    
+    .logo {
+      font-size: 1.8rem;
       font-weight: bold;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .checkmark-text {
-      font-size: 14px;
-      line-height: 1.4;
-    }
-
-    .benefit-right {
-      background: #1B7A8F;
-      padding: 40px;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .benefit-item {
-      margin-bottom: 30px;
-    }
-
-    .benefit-item-label {
-      font-size: 11px;
-      font-weight: 900;
       letter-spacing: 2px;
-      opacity: 0.7;
-      margin-bottom: 8px;
     }
-
-    .benefit-item-value {
-      font-size: 28px;
-      font-weight: 900;
-      color: #FFEB3B;
-    }
-
-    .benefit-item-subtext {
-      font-size: 13px;
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
-    /* QR Section */
-    .qr-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .qr-left {
-      background: #1B7A8F;
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-slot-container {
-      width: 220px;
-      height: 220px;
-      margin-bottom: 20px;
-      border: 3px dashed #999;
-      background: #FBF7F0;
-    }
-
-    .qr-slot-label {
-      font-size: 12px;
+    
+    nav a {
       color: white;
-      text-align: center;
-      line-height: 1.5;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: opacity 0.3s;
     }
-
-    .qr-slot-label a {
-      color: #FFEB3B;
-      text-decoration: underline;
+    
+    nav a:hover {
+      opacity: 0.8;
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, #FF5722 0%, #FF6F3D 50%, #1B7A8F 100%);
+      color: white;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      opacity: 0.95;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: #FFEB3B;
+      color: #000;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
       cursor: pointer;
     }
-
-    .qr-label-text {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: white;
-      opacity: 0.7;
-      margin-bottom: 20px;
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
-
-    .qr-right {
-      background: #FF5722;
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
     }
-
-    .qr-right h2 {
-      font-size: 42px;
-      font-weight: 900;
-      color: #000;
-      line-height: 1.1;
-      margin-bottom: 20px;
+    
+    .investment-section {
+      background: white;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
     }
-
-    .qr-right-subtext {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #000;
-    }
-
-    /* Footer with diagonal stripes */
-    .footer {
-      background: linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent),
-                  linear-gradient(45deg, #1a1a1a 25%, transparent 25%, transparent 50%, #1a1a1a 50%, #1a1a1a 75%, transparent 75%, transparent);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-      background-color: #0a0a0a;
-      color: white;
-      padding: 24px;
+    
+    .investment-title {
       text-align: center;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 1px;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: #1B7A8F;
     }
-
-    .footer-text {
+    
+    .investment-highlight {
+      color: #FF5722;
+      font-weight: bold;
+    }
+    
+    .investment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .investment-card {
+      background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+      padding: 2rem;
+      border-radius: 12px;
+      border-left: 4px solid #FF5722;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    
+    .investment-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .investment-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1B7A8F;
+    }
+    
+    .investment-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+    
+    .profit-section {
+      background: linear-gradient(135deg, #1B7A8F 0%, #155a6f 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    
+    .profit-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .profit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .profit-item {
+      text-align: center;
+    }
+    
+    .profit-item .number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #FFEB3B;
+      margin-bottom: 0.5rem;
+    }
+    
+    .profit-item .label {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    .how-it-works {
+      background: white;
+      padding: 3rem 2rem;
+    }
+    
+    .section-title {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #1B7A8F;
+    }
+    
+    .process-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .process-step {
+      position: relative;
+      padding: 2rem;
+      background: linear-gradient(135deg, #FFF5E1 0%, #FFF 100%);
+      border-radius: 8px;
+      border: 2px solid #FF5722;
+    }
+    
+    .process-step::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -1.2rem;
+      left: 1rem;
+      background: #FF5722;
+      color: white;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      font-weight: bold;
+      font-size: 1.2rem;
     }
-
-    .footer-highlight {
+    
+    .process-step h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      color: #1B7A8F;
+    }
+    
+    .process-step p {
+      color: #666;
+    }
+    
+    .commitment-section {
+      background: linear-gradient(135deg, #FFEB3B 0%, #FFC107 100%);
+      color: #000;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    
+    .commitment-title {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    
+    .commitment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .commitment-item {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1.5rem;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    
+    .commitment-item .big-number {
+      font-size: 2.5rem;
       color: #FF5722;
+      margin-bottom: 0.5rem;
     }
-
-    /* Responsive */
+    
+    .commitment-item .label {
+      color: #333;
+      font-size: 0.9rem;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, #FF5722 0%, #FF6F3D 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin: 2rem 0;
+    }
+    
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+    
+    .footer {
+      background: #0a0a0a;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    
+    .footer p {
+      opacity: 0.8;
+    }
+    
     @media (max-width: 768px) {
-      .split,
-      .benefit-grid,
-      .qr-section {
-        grid-template-columns: 1fr;
-      }
-
       .hero h1 {
-        font-size: 40px;
+        font-size: 2rem;
       }
-
-      .split-right h2 {
-        font-size: 36px;
+      
+      header {
+        flex-direction: column;
+        text-align: center;
       }
-
-      .benefit-left h2 {
-        font-size: 32px;
-      }
-
-      .price-badge {
-        position: static;
-        transform: none;
-        margin-top: 20px;
-        display: inline-block;
-      }
-
-      .header,
-      .footer {
-        font-size: 14px;
+      
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
       }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="logo">OP@AT</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="contact.html">Get Started</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>TIRED OF PROCESS CHAOS?</h1>
+    <p>One fixed process. Three days. $500. Everything else gets better.</p>
+    <a href="contact.html" class="cta-button">Fix Your Process Now</a>
+  </section>
+
   <div class="container">
-    <!-- Header -->
-    <div class="header">
-      <div class="header-text">
-        <div class="header-square"></div>
-        GROWTH OUTPACING YOU?
-        <div class="header-square"></div>
-      </div>
-    </div>
-
-    <!-- Hero -->
-    <div class="hero">
-      <div class="hero-label">ONE PROCESS • THREE DAYS • $500</div>
-      <div class="hero-line"></div>
-      <h1>TOO BUSY TO FIX WHAT'S BROKEN?</h1>
-      <div class="price-badge">
-        <div>FLAT FEE</div>
-        <div style="font-size: 24px;">$500</div>
-      </div>
-    </div>
-
-    <!-- Split Section -->
-    <div class="split">
-      <div class="split-left">
-        <h3>THE PROBLEM</h3>
-        <p>You know which process costs time and money. You just don't have the hours to fix it.</p>
-      </div>
-      <div class="split-right">
-        <h2>We do it for you.</h2>
-        <div class="arrow">→</div>
-      </div>
-    </div>
-
-    <!-- Benefits Grid -->
-    <div class="benefit-grid">
-      <div class="benefit-left">
-        <h3>WHAT YOU GET</h3>
-        <h2>ONE PROCESS, CLEANED UP AND DOCUMENTED.</h2>
-        <div class="checkmark">
-          <div class="check-box">✓</div>
-          <div class="checkmark-text">Handed back ready to run</div>
+    <section class="investment-section">
+      <h2 class="investment-title">Small Investment. <span class="investment-highlight">More Profits.</span></h2>
+      
+      <div class="investment-grid">
+        <div class="investment-card">
+          <h3>💰 $500 One-Time Investment</h3>
+          <p>Not per month. Not per week. A single, flat $500 fee that documents one broken process and puts your team on the same page.</p>
+        </div>
+        
+        <div class="investment-card">
+          <h3>⏱️ 3 Days to Results</h3>
+          <p>We deep-dive into your process, identify where chaos lives, document the right way, and hand it back cleaned up and ready to go.</p>
+        </div>
+        
+        <div class="investment-card">
+          <h3>📈 Team Gets It</h3>
+          <p>Everyone knows how things should work. No more guessing. No more reinventing the wheel with every new hire. Consistency wins.</p>
         </div>
       </div>
-      <div class="benefit-right">
-        <div class="benefit-item">
-          <div class="benefit-item-label">TURNAROUND</div>
-          <div class="benefit-item-value">3 days</div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-item-label">PRICE</div>
-          <div class="benefit-item-value">$500 flat</div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-item-label">JARGON</div>
-          <div class="benefit-item-value">None</div>
-          <div class="benefit-item-subtext">You own it.</div>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- QR Section -->
-    <div class="qr-section">
-      <div class="qr-left">
-        <div class="qr-label-text">SCAN<br>QR<br>CODE</div>
-        <div class="qr-slot-container">
-          <img id="poster-qr-img" src="./qr.png" alt="Scan this QR code" style="width:100%; height:100%; display:block; object-fit:contain;">
+    <section class="profit-section">
+      <h2 class="profit-title">The Real Impact</h2>
+      <div class="profit-grid">
+        <div class="profit-item">
+          <div class="number">$500</div>
+          <div class="label">Your investment</div>
+        </div>
+        <div class="profit-item">
+          <div class="number">+5 hrs/week</div>
+          <div class="label">Recovered per employee</div>
+        </div>
+        <div class="profit-item">
+          <div class="number">+$2K+/month</div>
+          <div class="label">More profit potential</div>
         </div>
       </div>
-      <div class="qr-right">
-        <h2>SCAN TO SEE HOW IT WORKS</h2>
-        <div class="qr-right-subtext">← TWO MINUTES, NO PITCH</div>
-      </div>
-    </div>
+      <p style="text-align: center; margin-top: 2rem; font-size: 1.1rem; opacity: 0.9;">Your $500 pays for itself in the first week.</p>
+    </section>
 
-    <!-- Footer -->
-    <div class="footer">
-      <div class="footer-text">
-        FIX ONE PROCESS AND <span class="footer-highlight">EVERYTHING ELSE</span> GETS BETTER.
+    <section class="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="process-timeline">
+        <div class="process-step" data-step="1">
+          <h3>You Describe</h3>
+          <p>Tell us which process is driving your team crazy and costing you time and money. We ask the right questions to understand the chaos.</p>
+        </div>
+        
+        <div class="process-step" data-step="2">
+          <h3>We Document</h3>
+          <p>We break down the process, find the inefficiencies, and design a clean, documented version your team can actually follow.</p>
+        </div>
+        
+        <div class="process-step" data-step="3">
+          <h3>You Execute</h3>
+          <p>You get back a clear, documented process. No jargon. No takeover. You own it completely and your team runs it your way.</p>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="commitment-section">
+      <h2 class="commitment-title">Our Commitment</h2>
+      <div class="commitment-grid">
+        <div class="commitment-item">
+          <div class="big-number">3</div>
+          <div class="label">Days to completion</div>
+        </div>
+        <div class="commitment-item">
+          <div class="big-number">$500</div>
+          <div class="label">Flat price, no surprises</div>
+        </div>
+        <div class="commitment-item">
+          <div class="big-number">100%</div>
+          <div class="label">Yours to own and keep</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Get Your Team On The Same Page</h2>
+      <p>Stop managing chaos. Start scaling with confidence.</p>
+      <a href="contact.html" class="cta-button">Tell Us About Your Process</a>
+    </section>
   </div>
 
-
+  <footer class="footer">
+    <p>&copy; 2026 OP@AT - Fix One Process and Everything Else Gets Better</p>
+  </footer>
 </body>
 </html>
