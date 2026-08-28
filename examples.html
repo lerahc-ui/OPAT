@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Examples - OP@AT</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f8f8;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #FF5722 0%, #1B7A8F 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+    
+    nav a:hover {
+      opacity: 0.8;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .page-header {
+      background: linear-gradient(135deg, #FF5722 0%, #FF6F3D 50%, #1B7A8F 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+    
+    .example-section {
+      background: white;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    .example-title {
+      font-size: 2rem;
+      color: #1B7A8F;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid #FF5722;
+      padding-bottom: 1rem;
+    }
+    
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .before-after h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #ccc;
+    }
+    
+    .before h3 {
+      color: #d32f2f;
+    }
+    
+    .after h3 {
+      color: #388e3c;
+    }
+    
+    .flowchart {
+      background: linear-gradient(135deg, #f5f5f5 0%, #fff 100%);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      font-size: 0.9rem;
+    }
+    
+    .after .flowchart {
+      border-color: #388e3c;
+    }
+    
+    .before .flowchart {
+      border-color: #d32f2f;
+    }
+    
+    .flowchart-step {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 4px;
+      border-left: 4px solid #FF5722;
+      font-weight: 500;
+    }
+    
+    .flowchart-arrow {
+      text-align: center;
+      padding: 0.3rem 0;
+      color: #999;
+      font-size: 1.2rem;
+    }
+    
+    .after .flowchart-step {
+      border-left: 4px solid #388e3c;
+    }
+    
+    .before .flowchart-step {
+      border-left: 4px solid #d32f2f;
+    }
+    
+    .process-checklist {
+      margin-top: 2rem;
+    }
+    
+    .process-checklist h4 {
+      font-size: 1.1rem;
+      color: #1B7A8F;
+      margin-bottom: 1rem;
+    }
+    
+    .checklist {
+      background: linear-gradient(135deg, #FFF5E1 0%, #FFF 100%);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #FF5722;
+    }
+    
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .checklist-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .checklist-number {
+      background: #FF5722;
+      color: white;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+    
+    .checklist-content {
+      flex: 1;
+    }
+    
+    .checklist-content strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #1B7A8F;
+    }
+    
+    .checklist-content p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    .key-insight {
+      background: linear-gradient(135deg, #FFEB3B 0%, #FFC107 100%);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      border-left: 4px solid #FF5722;
+    }
+    
+    .key-insight strong {
+      display: block;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cta-section {
+      background: linear-gradient(135deg, #FF5722 0%, #FF6F3D 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 12px;
+      margin: 3rem 0;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: #FFEB3B;
+      color: #000;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 1rem;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    
+    .footer {
+      background: #0a0a0a;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    
+    .footer p {
+      opacity: 0.8;
+    }
+    
+    @media (max-width: 768px) {
+      .before-after {
+        grid-template-columns: 1fr;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav a {
+        display: block;
+        margin: 0.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">OP@AT</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="examples.html">Examples</a>
+      <a href="contact.html">Get Started</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>See What Clarity Looks Like</h1>
+    <p>Real examples of how we transform chaos into clear, documented processes.</p>
+  </div>
+
+  <div class="container">
+    <!-- EXAMPLE 1: EMPLOYEE TRAINING -->
+    <div class="example-section">
+      <h2 class="example-title">Example 1: New Employee Training</h2>
+      <p style="margin-bottom: 1.5rem; color: #666;">Most founders throw a new hire in and hope for the best. Here's how we fix that.</p>
+      
+      <div class="before-after">
+        <!-- BEFORE -->
+        <div class="before">
+          <h3>❌ The Chaos (Before)</h3>
+          <div class="flowchart">
+            <div class="flowchart-step">New hire shows up</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">You remember they're here at 10am</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Show them around, introduce to team</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Grab whoever's available to train them</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Each person shows them their own way</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">New hire confused, asks you questions for 2 months</div>
+          </div>
+        </div>
+        
+        <!-- AFTER -->
+        <div class="after">
+          <h3>✓ The Clarity (After)</h3>
+          <div class="flowchart">
+            <div class="flowchart-step">Day 1 morning: Assigned mentor</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Follow 1-page checklist (tools, access, team intro)</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Day 2-3: Role-specific training using documented guide</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Day 4: Hands-on shadowing</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Day 5: Supervised independent work</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Ready to go, knows exactly what's expected</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-checklist">
+        <h4>📋 The 5-Day Training Checklist (What You Get)</h4>
+        <div class="checklist">
+          <div class="checklist-item">
+            <div class="checklist-number">1</div>
+            <div class="checklist-content">
+              <strong>Day 1 Morning: Onboarding Kit</strong>
+              <p>New hire receives: access credentials, org chart, company handbook, role-specific resources, mentor assignment</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">2</div>
+            <div class="checklist-content">
+              <strong>Day 1 Afternoon: 1:1 Intro</strong>
+              <p>Mentor covers: company mission, your role, key contacts, expectations, first-week goals</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">3</div>
+            <div class="checklist-content">
+              <strong>Day 2-3: Role-Specific Training</strong>
+              <p>Follow documented process guide for position. Mentor shadows, answers questions, validates understanding</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">4</div>
+            <div class="checklist-content">
+              <strong>Day 4: Hands-On Shadowing</strong>
+              <p>New hire shadows mentor doing real work. Takes notes. Asks clarifying questions. Observes tools/workflow in action</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">5</div>
+            <div class="checklist-content">
+              <strong>Day 5: Supervised Independence</strong>
+              <p>New hire does first task with mentor nearby. Mentor reviews work, gives feedback. Both sign off on readiness</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-insight">
+        <strong>💡 The Impact:</strong>
+        New employees productive in 5 days instead of 2 months. Consistency across all hires. Less questions to you. Your team knows exactly how to onboard, every time.
+      </div>
+    </div>
+
+    <!-- EXAMPLE 2: CLIENT INTAKE -->
+    <div class="example-section">
+      <h2 class="example-title">Example 2: Client Intake Process</h2>
+      <p style="margin-bottom: 1.5rem; color: #666;">How you start with a client sets the tone for everything. Let's make it seamless.</p>
+      
+      <div class="before-after">
+        <!-- BEFORE -->
+        <div class="before">
+          <h3>❌ The Chaos (Before)</h3>
+          <div class="flowchart">
+            <div class="flowchart-step">Client emails or calls</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">You remember to follow up (eventually)</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Phone call, info scattered across notes</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Send proposal via email (or forget to)</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Follow-up email chains, confusion on pricing/timeline</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Client finally signs, but doesn't remember details</div>
+          </div>
+        </div>
+        
+        <!-- AFTER -->
+        <div class="after">
+          <h3>✓ The Clarity (After)</h3>
+          <div class="flowchart">
+            <div class="flowchart-step">Client inquiry → Automated intake form sent</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Client fills out: business type, problem, budget, timeline</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Internal note generated, auto-scheduled discovery call</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Discovery call using standardized script, notes captured</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Proposal auto-generated from template (24hr turnaround)</div>
+            <div class="flowchart-arrow">↓</div>
+            <div class="flowchart-step">Client signs, onboarding kicks off, everyone aligned</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="process-checklist">
+        <h4>📋 The Client Intake Workflow (What You Get)</h4>
+        <div class="checklist">
+          <div class="checklist-item">
+            <div class="checklist-number">1</div>
+            <div class="checklist-content">
+              <strong>Inquiry Received → Intake Form Sent (Within 2 hours)</strong>
+              <p>Auto-response: "Thanks for reaching out! Click here to tell us more." Form captures: business type, specific problem, current team size, urgency, budget ballpark</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">2</div>
+            <div class="checklist-content">
+              <strong>Form Submitted → Internal Intake Summary (Auto-generated)</strong>
+              <p>System creates: prospect profile, flags urgency level, routes to your calendar. Discovery call auto-scheduled within 48 hours</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">3</div>
+            <div class="checklist-content">
+              <strong>Discovery Call (30-45 min)</strong>
+              <p>Use standardized discovery guide: What's the broken process? Who does it? How often? What's the impact? Document answers in template</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">4</div>
+            <div class="checklist-content">
+              <strong>Proposal Generated (24-hour turnaround)</strong>
+              <p>Auto-filled template: executive summary, scope (one process), timeline (3 days), price ($500 flat), next steps. Sent via email with calendar link</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="checklist-number">5</div>
+            <div class="checklist-content">
+              <strong>Signature → Project Kickoff</strong>
+              <p>Client signs proposal. Auto-kickoff email sent with: project start date, expectations, what you need from them, first check-in scheduled</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-insight">
+        <strong>💡 The Impact:</strong>
+        No more lost leads or confused follow-ups. Every prospect gets the same professional experience. Faster sales cycle. Clearer expectations. Fewer scope-creep questions later.
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>Your Process Could Be Next</h2>
+      <p>These aren't complicated. They're just documented. Clear. Repeatable.</p>
+      <p style="margin-top: 1rem; opacity: 0.95;">What process is driving you crazy right now?</p>
+      <a href="contact.html" class="cta-button">Tell Us About It</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 OP@AT - Fix One Process and Everything Else Gets Better</p>
+  </footer>
+</body>
+</html>
