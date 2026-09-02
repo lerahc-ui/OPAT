@@ -1,24 +1,14 @@
-# Netlify configuration for OP@AT
-
 [build]
   command = "echo 'Site ready to deploy'"
   publish = "."
 
-# Enable clean URLs - serve .html files without extension
+# Clean URL redirects - map /contact to /contact.html
 [[redirects]]
-  from = "/*"
-  to = "/:splat.html"
+  from = "/contact"
+  to = "/contact.html"
   status = 200
-  force = false
 
 [[redirects]]
-  from = "/index.html"
-  to = "/"
-  status = 301
-
-# Forms configuration
-[forms]
-  handler = "/.netlify/functions/submission-created"
-
-[[forms.fields]]
-  name = "opat-lead"
+  from = "/examples"
+  to = "/examples.html"
+  status = 200
