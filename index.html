@@ -329,10 +329,10 @@
 
     // Capture location parameter from URL
     const urlParams = new URLSearchParams(window.location.search);
-    const location = urlParams.get('location');
-    if (location) {
+    const locationParam = urlParams.get('location');
+    if (locationParam) {
       gtag('event', 'page_view', {
-        'page_path': window.location.pathname + '?location=' + location
+        'page_path': window.location.pathname + '?location=' + locationParam
       });
     }
   </script>
