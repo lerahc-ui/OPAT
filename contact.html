@@ -223,14 +223,14 @@
   <script>
     // Capture location parameter from URL
     const urlParams = new URLSearchParams(window.location.search);
-    const location = urlParams.get('location');
+    const locationParam = urlParams.get('location');
 
     // Set poster location in hidden field
-    if (location) {
-      document.getElementById('posterLocation').value = location;
+    if (locationParam) {
+      document.getElementById('posterLocation').value = locationParam;
       // Track page view with location in Google Analytics
       gtag('event', 'page_view', {
-        'page_path': window.location.pathname + '?location=' + location
+        'page_path': window.location.pathname + '?location=' + locationParam
       });
     }
 
@@ -246,9 +246,9 @@
       }, 500);
 
       // Track form submission in Google Analytics
-      if (location) {
+      if (locationParam) {
         gtag('event', 'lead_submission', {
-          'location': location
+          'location': locationParam
         });
       }
     });
