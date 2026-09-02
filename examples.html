@@ -282,6 +282,23 @@
       }
     }
   </style>
+    <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+
+    // Capture location parameter from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const location = urlParams.get('location');
+    if (location) {
+      gtag('event', 'page_view', {
+        'page_path': window.location.pathname + '?location=' + location
+      });
+    }
+  </script>
 </head>
 <body>
   <header>
