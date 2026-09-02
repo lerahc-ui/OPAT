@@ -208,9 +208,9 @@
         display: block;
         margin: 0.5rem 0;
       }
-}
+    }
   </style>
-
+  
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
@@ -219,7 +219,7 @@
     gtag('js', new Date());
     gtag('config', 'G-XXXXXXXXXX');
   </script>
-
+  
   <script>
     // Capture location parameter from URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -227,31 +227,22 @@
 
     // Set poster location in hidden field
     if (locationParam) {
-      document.getElementById('posterLocation').value = locationParam;
+      // Wait for DOM to be ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          const posterField = document.getElementById('posterLocation');
+          if (posterField) posterField.value = locationParam;
+        });
+      } else {
+        const posterField = document.getElementById('posterLocation');
+        if (posterField) posterField.value = locationParam;
+      }
+      
       // Track page view with location in Google Analytics
       gtag('event', 'page_view', {
         'page_path': window.location.pathname + '?location=' + locationParam
       });
     }
-
-    const form = document.getElementById('contactForm');
-    const successMessage = document.getElementById('successMessage');
-
-    form.addEventListener('submit', function(e) {
-      // Let Netlify handle the form submission
-      // Show success message after submit
-      setTimeout(function() {
-        form.style.display = 'none';
-        successMessage.classList.add('show');
-      }, 500);
-
-      // Track form submission in Google Analytics
-      if (locationParam) {
-        gtag('event', 'lead_submission', {
-          'location': locationParam
-        });
-      }
-    });
   </script>
 </head>
 <body>
@@ -276,7 +267,9 @@
       <p>We received your information and will be in touch within 24 hours to discuss your process improvement.</p>
     </div>
 
-    <form class="form-box" id="contactForm">
+    <form class="form-box" id="contactForm" name="opat-lead" method="POST" netlify>
+      <input type="hidden" id="posterLocation" name="poster_location" value="">
+
       <div class="form-group required">
         <label for="name">Your Name</label>
         <input type="text" id="name" name="name" required>
@@ -354,35 +347,25 @@
   </footer>
 
   <script>
+    // Form submission handler
     const form = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
 
     form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Collect form data
-      const formData = new FormData(form);
-      const data = {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        phone: formData.get('phone'),
-        business: formData.get('business'),
-        process: formData.get('process'),
-        details: formData.get('details'),
-        timestamp: new Date().toISOString()
-      };
+      // Let Netlify handle the form submission
+      // Show success message after submit
+      setTimeout(function() {
+        form.style.display = 'none';
+        successMessage.classList.add('show');
+      }, 500);
 
-      // Store in localStorage for now (you can connect to a backend later)
-      const submissions = JSON.parse(localStorage.getItem('opat_submissions') || '[]');
-      submissions.push(data);
-      localStorage.setItem('opat_submissions', JSON.stringify(submissions));
-
-      // Show success message
-      form.style.display = 'none';
-      successMessage.classList.add('show');
-
-      // Log to console (for development)
-      console.log('Form submission:', data);
+      // Track form submission in Google Analytics
+      const locationParam = new URLSearchParams(window.location.search).get('location');
+      if (locationParam) {
+        gtag('event', 'lead_submission', {
+          'location': locationParam
+        });
+      }
     });
   </script>
 </body>
