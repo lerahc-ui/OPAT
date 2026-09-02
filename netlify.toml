@@ -1,0 +1,10 @@
+# Netlify configuration for OP@AT
+
+[build]
+  command = "echo 'Site ready to deploy'"
+  publish = "."
+
+# Form notifications
+[form]
+  name = "opat-lead"
+  email = "lerahc@gmail.com"
