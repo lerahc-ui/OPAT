@@ -208,8 +208,51 @@
         display: block;
         margin: 0.5rem 0;
       }
-    }
+}
   </style>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <script>
+    // Capture location parameter from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const location = urlParams.get('location');
+
+    // Set poster location in hidden field
+    if (location) {
+      document.getElementById('posterLocation').value = location;
+      // Track page view with location in Google Analytics
+      gtag('event', 'page_view', {
+        'page_path': window.location.pathname + '?location=' + location
+      });
+    }
+
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      // Let Netlify handle the form submission
+      // Show success message after submit
+      setTimeout(function() {
+        form.style.display = 'none';
+        successMessage.classList.add('show');
+      }, 500);
+
+      // Track form submission in Google Analytics
+      if (location) {
+        gtag('event', 'lead_submission', {
+          'location': location
+        });
+      }
+    });
+  </script>
 </head>
 <body>
   <header>
@@ -253,15 +296,19 @@
         <label for="business">Business Type</label>
         <select id="business" name="business" required>
           <option value="">-- Select your business type --</option>
-          <option value="retail">Retail</option>
-          <option value="ecommerce">E-Commerce</option>
-          <option value="professional">Professional Services</option>
-          <option value="consulting">Consulting</option>
-          <option value="manufacturing">Manufacturing</option>
-          <option value="logistics">Logistics/Supply Chain</option>
-          <option value="healthcare">Healthcare</option>
-          <option value="financial">Financial Services</option>
-          <option value="technology">Technology</option>
+          <option value="electrical">Electrical Contracting</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="hvac">Mechanical/HVAC</option>
+          <option value="general-contracting">General Contracting</option>
+          <option value="carpentry">Carpentry/Framing</option>
+          <option value="roofing">Roofing</option>
+          <option value="painting">Painting</option>
+          <option value="landscaping">Landscaping/Grounds</option>
+          <option value="excavation">Excavation/Grading</option>
+          <option value="welding">Welding/Fabrication</option>
+          <option value="appliance-repair">Appliance Repair</option>
+          <option value="flooring">Flooring Installation</option>
+          <option value="drywall">Drywall/Finishing</option>
           <option value="other">Other</option>
         </select>
       </div>
