@@ -4,7 +4,21 @@
   command = "echo 'Site ready to deploy'"
   publish = "."
 
-# Form notifications
-[form]
+# Enable clean URLs - serve .html files without extension
+[[redirects]]
+  from = "/*"
+  to = "/:splat.html"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+# Forms configuration
+[forms]
+  handler = "/.netlify/functions/submission-created"
+
+[[forms.fields]]
   name = "opat-lead"
-  email = "lerahc@gmail.com"
